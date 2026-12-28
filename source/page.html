@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Séance du jour</title>
+<meta name="claude:search" content="Application de sport en français, colorée, qui compose une séance selon le lieu, le matériel, le temps et la zone du corps. On suit un personnage animé avec les muscles en couleur, on note poids et répétitions série par série, et les chiffres reviennent la fois suivante. Échauffement et étirements au choix, paliers pour tractions, L-sit et handstand, journal des charges, programmes maison enregistrés. Aussi : carnet de musculation, workout tracker, coach sportif.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#21122f);--ink:light-dark(#2a1440,#fbf6ff);--soft:light-dark(#66567a,#c3b4d4);--line:light-dark(#efe8f7,#3c2850);--body:#2a1440;--far:#7d6198;--prop:#2a144038;--prop2:#fff;--floor:#2a144059;--m1:#ff4433;--m2:#ffb59f;--band:#e0127d;--go:#ff5a4e;--goi:#2a1440;--on:light-dark(#2a1440,#fbf6ff);--oni:light-dark(#fff,#2a1440)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+#wrap{max-width:720px;margin:auto;padding-bottom:170px}
+h1,h2,.big,#clock{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;text-wrap:balance}
+h1{font-size:33px;font-weight:800;margin:0 0 8px}h2{font-size:22px;font-weight:700;margin:26px 0 10px}p{margin:0 0 12px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pad{padding:20px 16px 0}
+.hero{color:#2a1440;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding:18px 8px 12px 16px;border-radius:0 0 28px 28px;position:relative;overflow:hidden;min-height:190px}.hero svg{width:100%;height:170px}.hero p{margin:0;font-weight:700}.hero.slim{display:block;min-height:0;padding:10px 16px 18px}
+.win u{position:absolute;top:-14px;width:9px;height:15px;border-radius:2px;animation:f 2.4s ease-in 3 both}@keyframes f{to{transform:translateY(260px) rotate(500deg)}}@media(prefers-reduced-motion:reduce){.win u{display:none}}
+.stage{position:relative;text-align:center;border-radius:0 0 28px 28px;overflow:hidden}.stage svg{display:block;margin:auto;width:100%;height:min(27vh,300px);min-height:180px}.pp{position:absolute;right:8px;bottom:4px;padding:0 12px;font-size:14px;font-weight:700;color:#2a1440}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.week i{font-style:normal;text-align:center;padding:9px 0;border-radius:12px;background:var(--line);text-transform:uppercase;font-weight:800;font-size:14px}.week .td{box-shadow:0 0 0 2.5px var(--ink)}
+.seg{display:flex;gap:6px}.seg .chip{flex:1;padding:0 4px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:3px 16px 8px}.scroll .chip{flex:none}.flab{font-size:14px;font-weight:700;color:var(--soft);margin:10px 0 2px}.unit{font-size:14px;color:var(--soft);margin:4px 0 0}
+.chip{border:0;background:var(--line);border-radius:14px;padding:6px 14px;font-weight:700;font-size:15px;line-height:1.25}.chip[aria-pressed=true]{background:var(--on);color:var(--oni)}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--soft)}
+.zones{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.zones button{color:#2a1440;border-radius:20px;padding:10px 12px 0;text-align:left;overflow:hidden;border:4px solid transparent}.zones button:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}.zones b{font:700 18px/1.15 "Baloo 2",Nunito,sans-serif;display:block}.zones svg{display:block;width:100%;height:78px}.zones [aria-pressed=true]{border-color:var(--ink)}
+.why{margin-top:14px}.progs{display:grid;gap:10px}.progs button{color:#2a1440;border-radius:20px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:8px 14px 8px 10px}.progs svg{width:100%;height:66px}.progs b,.progs small{display:block;line-height:1.25}.progs b{font:700 18px/1.15 "Baloo 2",Nunito,sans-serif}.progs small{color:#2a1440}#pname{width:100%;height:48px;border:2px solid var(--line);border-radius:16px;background:none;padding:0 14px;margin:6px 0 14px}
+.cta{position:fixed;left:0;right:0;bottom:64px;padding:10px 16px;background:var(--bg);z-index:2}.cta{display:flex;justify-content:center;gap:10px}.cta .go{display:block;max-width:688px}.cta .alt2{background:var(--line);color:var(--ink);flex:0 0 38%}#clock{white-space:nowrap}#flash{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0}#flash.go,#flash.end,#flash.half,#flash.win{min-height:0;border-radius:0;width:auto;animation:fl .9s ease-out}#flash.go{background:#5fd68b}#flash.end{background:#ffd23f}#flash.half{background:#6cc4ff}#flash.win{background:#ff9ccf}@keyframes fl{0%{opacity:0}20%{opacity:.6}100%{opacity:0}}body:has(#nav[hidden]) .cta{bottom:0;padding-bottom:18px}
+.go{width:100%;min-height:56px;border-radius:20px;background:var(--go);color:var(--goi);font:800 20px "Baloo 2",Nunito,sans-serif}
+#nav{position:fixed;left:0;right:0;bottom:0;height:64px;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:2}#nav button{flex:1;max-width:170px;font-size:15px;font-weight:600;color:var(--soft);height:63px;padding:0 2px}#nav [aria-current=page]{color:var(--ink);font-weight:800;box-shadow:inset 0 4px var(--go)}
+.link{padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:700;font-size:15px}.link:disabled{opacity:.4}
+.list,.lad,.hist,.tips,.sets,.sum,.load{list-style:none;margin:0;padding:0}.list li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0}
+.th{padding:0;border-radius:16px;overflow:hidden}.th svg,.grid svg,.lad svg{display:block;width:100%;aspect-ratio:4/3}
+.list b,.list small,.list span{display:block;line-height:1.3}.list b{font-weight:800}small{font-size:14px;color:var(--soft)}.list span{font-size:15px}
+.sw{border-radius:12px;padding:0 10px;background:var(--line);font-weight:700;font-size:15px}
+.alt{display:block;width:100%;background:var(--line);border-radius:16px;font-weight:800;margin-top:14px;min-height:48px}.two{display:flex;gap:10px}
+.bar{height:8px;background:var(--line)}.bar i{display:block;height:100%;background:var(--go)}
+.act h1{margin-bottom:2px}.sub{color:var(--soft);margin:0 0 4px}.big{font-size:54px;font-weight:800;margin:4px 0}
+.rest{color:#2a1440;border-radius:20px;margin:0 0 16px;padding:8px 16px;display:flex;align-items:center;gap:10px}.rest div{flex:1;display:flex;align-items:baseline;gap:12px}.rest strong{font-size:42px;font-weight:800}.rest span{font-weight:700}.rest button{font-weight:800;background:#ffffff80;border-radius:12px;padding:0 10px}
+.last{font-weight:700;margin:6px 0 10px}.up{display:block;width:100%;background:#ffd23f;color:#2a1440;border-radius:16px;font-weight:800;padding:10px 14px;margin-bottom:12px}
+.ed{display:flex;gap:10px}.st{flex:1;background:var(--line);border-radius:20px;padding:8px}.st label{display:block;text-align:center;font-weight:700;font-size:15px}.st div{display:flex;align-items:center}.st button{width:44px;flex:none;font-size:26px;font-weight:700;border-radius:14px;background:var(--bg)}.st input{flex:1;width:100%;border:0;background:none;text-align:center;font:800 32px "Baloo 2",Nunito,sans-serif;height:52px;padding:0}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sets button{border-radius:14px;border:2.5px solid var(--line);padding:5px 12px;text-align:left;line-height:1.25}.sets small,.sets b{display:block}.sets .d{background:#5fd68b;border-color:#5fd68b;color:#2a1440}.sets .d small{color:#2a1440}.sets [aria-pressed=true]{border-color:var(--ink)}.sets .pl{font-weight:800;height:100%}
+.mus{margin:16px 0 8px;font-weight:800}.mus span{font-weight:600;margin-left:8px}.mus b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px}.k1{background:var(--m1)}.k2{background:var(--m2)}.tag{font-size:15px;color:var(--soft)}
+.tips li{padding:7px 0;border-top:2px solid var(--line)}.row{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px}.note{font-size:14px;color:var(--soft);margin-top:14px}
+.lad{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 10px}.lad li{flex:0 0 138px}.lad button{width:100%;height:100%;text-align:left;padding:0;border-radius:18px;display:flex;flex-direction:column;background:var(--line);border:4px solid transparent;overflow:hidden}.lad b,.lad small{padding:6px 10px 0;line-height:1.2}.lad small{padding-bottom:10px}.lad .cur button{border-color:var(--ink)}.lad .ok button{background:#5fd68b;color:#2a1440}.lad .ok small{color:#2a1440}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:16px}.grid button{padding:0;text-align:left;border-radius:18px;overflow:hidden;background:var(--line);display:flex;flex-direction:column}.grid b{padding:8px 10px;line-height:1.2;font-weight:700;font-size:15px}
+#q{width:100%;height:48px;border:2px solid var(--line);border-radius:16px;background:none;padding:0 14px;margin-bottom:12px}
+.sum li{padding:8px 0;border-bottom:2px solid var(--line)}.sum b,.sum span{display:block}
+.load li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:4px 0}.load button{text-align:left;padding:0;font-weight:700}.load div{grid-column:1/-1;grid-row:2;background:var(--line);border-radius:8px}.load i{display:block;height:12px;border-radius:8px}.load small{grid-column:1/-1}
+.hist li{display:flex;gap:12px;justify-content:space-between;align-items:start;padding:12px 0;border-bottom:2px solid var(--line)}.hist b::first-letter{text-transform:uppercase}.hist .link{flex:none}.hist b,.hist span,.hist small{display:block}
+#sync{font-size:13px;color:var(--soft);text-align:center;margin:24px 16px 0}
+#toast{position:fixed;left:16px;right:16px;top:12px;max-width:560px;margin:auto;background:var(--on);color:var(--oni);border-radius:16px;padding:10px 16px;z-index:3;font-weight:600}#toast button{text-decoration:underline;font-weight:800;padding:0 6px}
+dialog{border:0;border-radius:24px;background:var(--bg);color:var(--ink);width:min(640px,calc(100% - 24px));max-height:86dvh;padding:4px 16px 18px;overflow-y:auto}dialog::backdrop{background:#1d1029b0}dialog .stage{border-radius:20px}
+</style></head><body>
+<div id="wrap"><main id="app"></main><p id="sync"></p></div>
+<nav id="nav" aria-label="Sections"><button data-a="tab" data-v="seance">Séance</button><button data-a="tab" data-v="goals">Objectifs</button><button data-a="tab" data-v="lib">Exercices</button><button data-a="tab" data-v="hist">Historique</button></nav>
+<div id="flash" aria-hidden="true"></div><div id="toast" role="status" hidden></div><dialog id="dlg" aria-label="Détail"><div id="sheet"></div></dialog>
+<script>
+/*EXOS*/
+</script><script>
+/*APP*/
+</script></body></html>

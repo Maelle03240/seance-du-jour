@@ -4,7 +4,7 @@
 // v:'f' = vue de face : a et f sont [ecart au centre, y], en miroir.
 const M = { pec:'Pectoraux', dos:'Dos', trap:'Haut du dos', epa:'Épaules', bic:'Biceps', tri:'Triceps', avb:'Avant-bras', abs:'Abdos', obl:'Taille (obliques)', lom:'Bas du dos', fes:'Fessiers', qua:'Cuisses avant', isc:'Cuisses arrière', mol:'Mollets' };
 const SLOT = { squat:'Cuisses et fessiers', uni:'Une jambe à la fois', hinge:'Fessiers et arrière des cuisses', glut:'Fessiers ciblés', calf:'Mollets', tri:'Arrière des bras', bic:'Avant des bras', warm:'Échauffement', stretch:'Étirement', pushH:'Pousser devant', pushV:'Pousser au-dessus', pullV:'Tirer du haut', pullH:'Tirer vers soi', core:'Gainage', cardio:'Cardio', pull:'Objectif tractions', ls:'Objectif L-sit', hs:'Objectif handstand' };
-const GEAR = { tapis:'Tapis de yoga', poids:'Poids 2 × 1,5 kg', elast:'Élastiques 10, 20, 30', anneaux:'Anneaux', barre:'Barre de porte', ballon:'Grand ballon' };
+const GEAR = { tapis:'Tapis de yoga', poids:'Poids 2 × 3 kg', elast:'Élastiques 10, 20, 30', anneaux:'Anneaux', barre:'Barre de porte', ballon:'Grand ballon' };
 
 // w: 's' salle, 'h' maison, 'sh' les deux. need: materiel a la maison. r: repetitions, s: secondes.
 const E = {
@@ -38,7 +38,7 @@ bench:{n:'Développé couché haltères',sl:'pushH',w:'s',kg:1,r:[8,12],p:['pec'
  k:[{h:[165,140],t:-90,a:[108,84],f:[200,193]},{h:[165,140],t:-90,a:[118,116],f:[200,193]}]},
 chest:{n:'Chest press machine',sl:'pushH',w:'s',kg:1,r:[8,12],p:['pec'],q:['tri','epa'],c:['Poignées à hauteur de poitrine.','Pousse sans décoller les épaules du dossier.','Reviens lentement.'],pr:{seat:1,col:62,grip:1},
  k:[{h:[120,145],t:-5,a:[138,100],f:[160,193]},{h:[120,145],t:-5,a:[171,93],f:[160,193]}]},
-pecdeck:{iso:1,n:'Pec deck',sl:'pushH',v:'f',w:'s',kg:1,r:[10,15],p:['pec'],q:['epa'],c:['Coudes légèrement pliés, à hauteur d’épaules.','Rapproche les bras comme pour enlacer un arbre.','Ne laisse pas la charge te tirer en arrière.'],
+pecdeck:{lin:1,iso:1,n:'Pec deck',sl:'pushH',v:'f',w:'s',kg:1,r:[10,15],p:['pec'],q:['epa'],c:['Coudes légèrement pliés, à hauteur d’épaules.','Rapproche les bras comme pour enlacer un arbre.','Ne laisse pas la charge te tirer en arrière.'],
  k:[{h:[150,145],a:[72,92],f:[20,193],sit:1},{h:[150,145],a:[12,94],f:[20,193],sit:1}]},
 pushup:{n:'Pompes',sl:'pushH',w:'sh',lv:2,r:[6,12],p:['pec','tri'],q:['epa','abs'],c:['Corps droit de la tête aux talons.','Mains sous les épaules, coudes vers l’arrière.','Descends en contrôlant.'],
  k:[{h:[142,160],t:69.5,a:[200,194],f:[66,188],toe:90},{h:[147,182],t:86,a:[200,194],f:[66,188],toe:90}]},
@@ -53,8 +53,8 @@ shpress:{n:'Développé épaules haltères',sl:'pushV',v:'f',w:'s',kg:1,r:[8,12]
  k:[{h:[150,112],a:[42,40],f:[14,193]},{h:[150,112],a:[26,-2],f:[14,193]}]},
 shmach:{n:'Développé épaules machine',sl:'pushV',v:'f',w:'s',kg:1,r:[8,12],p:['epa'],q:['tri'],c:['Règle le siège : poignées à hauteur d’épaules.','Dos contre le dossier.','Pousse sans hausser les épaules au départ.'],pr:{barF:1},
  k:[{h:[150,145],a:[42,74],f:[20,193],sit:1},{h:[150,145],a:[30,32],f:[20,193],sit:1}]},
-latraise:{iso:1,n:'Élévations latérales',sl:'pushV',v:'f',w:'sh',need:['poids'],kg:1,r:[12,20],p:['epa'],q:['trap'],c:['Monte les bras jusqu’à hauteur d’épaules.','Coudes un peu pliés, sans élan.','Avec 1,5 kg : descends en 4 secondes, ça brûle vite.'],pr:{db:1},
- k:[{h:[150,112],a:[27,110],f:[12,193]},{h:[150,112],a:[76,50],f:[12,193]}]},
+latraise:{iso:1,n:'Élévations latérales',sl:'pushV',v:'f',w:'sh',need:['poids'],kg:1,r:[12,20],p:['epa'],q:['trap'],c:['Bras presque tendus, monte-les sur les côtés jusqu’aux épaules, comme des ailes.','Sans élan, épaules basses.','Descends en 3 secondes.'],pr:{db:1},
+ k:[{h:[150,112],a:[31,108],f:[12,193]},{h:[150,112],a:[76,50],f:[12,193]}]},
 bandsh:{n:'Développé épaules élastique',sl:'pushV',v:'f',w:'h',need:['elast'],r:[10,15],p:['epa'],q:['tri'],c:['Élastique sous les pieds, mains aux épaules.','Pousse vers le plafond, côtes rentrées.','Commence avec le 10.'],pr:{bandF:1},
  k:[{h:[150,112],a:[38,46],f:[14,193]},{h:[150,112],a:[26,-2],f:[14,193]}]},
 
@@ -75,9 +75,9 @@ machrow:{n:'Rowing machine appui poitrine',sl:'pullH',w:'s',kg:1,r:[8,12],p:['do
  k:[{h:[120,145],t:8,a:[184,102],f:[160,193]},{h:[120,145],t:8,a:[150,110],f:[160,193]}]},
 bandrow:{n:'Rowing élastique assis',sl:'pullH',w:'h',need:['elast'],r:[12,15],p:['dos','trap'],q:['bic'],c:['Élastique autour des pieds, dos droit.','Tire les mains vers le nombril.','Serre les omoplates 2 secondes.'],pr:{band:[192,180],mat:1},
  k:[{h:[110,186],t:10,a:[174,146],f:[188,188],toe:-90},{h:[110,186],t:-5,a:[128,150],f:[188,188],toe:-90}]},
-ringrow:{n:'Rowing aux anneaux',sl:'pullH',w:'h',need:['anneaux'],r:[6,12],p:['dos','trap'],q:['bic','abs'],c:['Accroche les anneaux à un point testé et solide.','Corps droit, tire la poitrine vers les mains.','Avance les pieds pour durcir, recule-les pour alléger.'],pr:{rings:1},
- k:[{h:[155,147],t:-59.3,a:[134,68],f:[225,188],toe:-60},{h:[167,131],t:-45.8,a:[138,70],f:[225,188],toe:-50}]},
-pullapart:{iso:1,n:'Écarté élastique',sl:'pullH',v:'f',w:'h',need:['elast'],r:[15,20],p:['trap','epa'],q:[],c:['Élastique léger devant toi, bras tendus.','Écarte jusqu’à toucher la poitrine.','Parfait contre les épaules enroulées du bureau.'],pr:{bandHH:1},
+ringrow:{n:'Rowing aux anneaux',sl:'pullH',w:'h',need:['anneaux'],r:[6,12],p:['dos','trap'],q:['bic','abs'],c:['Paumes face à face, coudes le long du corps : tire les anneaux vers tes côtes.','Corps droit comme une planche.','Plus tu es à l’horizontale, plus c’est dur. Accroche à un point solide.'],vb:'42 40 210 175',pr:{rings:110},
+ k:[{h:[142.1,169.5],t:-77,a:[96,100],f:[222,188],toe:-70},{h:[153.2,143.4],t:-57,a:[124,107],f:[222,188],toe:-60}]},
+pullapart:{lin:1,iso:1,n:'Écarté élastique',sl:'pullH',v:'f',w:'h',need:['elast'],r:[15,20],p:['trap','epa'],q:[],c:['Élastique léger devant toi, bras tendus.','Écarte jusqu’à toucher la poitrine.','Parfait contre les épaules enroulées du bureau.'],pr:{bandHH:1},
  k:[{h:[150,112],a:[16,60],f:[12,193]},{h:[150,112],a:[76,58],f:[12,193]}]},
 
 plank:{n:'Planche',sl:'core',w:'sh',s:30,p:['abs'],q:['epa','fes'],c:['Coudes sous les épaules.','Rentre les côtes, serre les fessiers.','Arrête quand le bas du dos se creuse.'],pr:{mat:1},
@@ -124,8 +124,8 @@ facepull:{n:'Face pull à la poulie',sl:'pullH',iso:1,w:'s',kg:1,r:[12,15],p:['t
 
 legswing:{n:'Balancés de jambe',sl:'warm',w:'sh',s:40,d:1.8,p:['fes'],q:['isc','qua'],c:['Tiens-toi à un appui.','Jambe souple d’avant en arrière, change à la moitié.'],
  k:[{h:[150,112],t:2,a:[206,74],f:[105,178],f2:[150,193]},{h:[150,112],t:-4,a:[204,74],f:[205,170],f2:[150,193]}]},
-armcirc:{n:'Cercles de bras',sl:'warm',v:'f',w:'sh',s:30,d:2,loop:1,p:['epa'],q:['trap'],c:['Grands cercles lents, puis dans l’autre sens.','Garde les côtes rentrées.'],
- k:[{h:[150,112],a:[30,0],f:[12,193]},{h:[150,112],a:[76,40],f:[12,193]},{h:[150,112],a:[34,108],f:[12,193]},{h:[150,112],a:[60,30],f:[12,193]}]},
+armcirc:{n:'Cercles de bras',sl:'warm',w:'sh',s:30,d:2.4,loop:1,p:['epa'],q:['trap'],c:['Grands cercles lents, puis dans l’autre sens.','Garde les côtes rentrées.'],
+ k:[{h:[150,112],t:0,a:[150,-3],f:[150,193]},{h:[150,112],t:0,a:[93,54],f:[150,193]},{h:[150,112],t:0,a:[150,111],f:[150,193]},{h:[150,112],t:0,a:[207,54],f:[150,193]}]},
 hingebw:{n:'Charnière de hanche',sl:'warm',w:'sh',s:40,p:['isc','fes'],q:['lom'],c:['Mains sur les hanches, genoux souples.','Recule les fesses, dos long.'],
  k:[{h:[150,112],t:0,a:[160,104],f:[150,193]},{h:[128,118],t:68,a:[142,112],f:[150,193]}]},
 
@@ -254,6 +254,16 @@ function ik(a,b,l,side){
   const D=Math.min(d,2*l-.2), h=Math.sqrt(Math.max(0,l*l-D*D/4)), e=[a[0]+dx*D,a[1]+dy*D];
   return {m:[a[0]+dx*D/2-dy*h*side, a[1]+dy*D/2+dx*h*side], e};
 }
+// Un membre libre tourne autour de ses articulations (bras tendus = arc de cercle).
+// Un pied ou une main qui reste en place garde son appui.
+const an=(u,v)=>Math.atan2(v[1]-u[1],v[0]-u[0]), turn=(a,b,x)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return a+d*x;};
+function limb(oa,ea,ob,eb,o,e,x,l,side,foot){
+  const sd=typeof side==='function'?side:(()=>side);
+  if(Math.hypot(ea[0]-eb[0],ea[1]-eb[1])<14||foot&&ea[1]>185&&eb[1]>185)return ik(o,e,l,sd(o,e));
+  const A=ik(oa,ea,l,sd(oa,ea)),B=ik(ob,eb,l,sd(ob,eb));
+  const a=turn(an(oa,A.m),an(ob,B.m),x),b=turn(an(A.m,A.e),an(B.m,B.e),x),m=[o[0]+l*Math.cos(a),o[1]+l*Math.sin(a)],z=[m[0]+l*Math.cos(b),m[1]+l*Math.sin(b)];
+  return z[1]>196?ik(o,[z[0],196],l,sd(o,z)):{m,e:z};
+}
 const F=n=>(+n).toFixed(1);
 const ln=(a,b,w,c)=>`<path d="M${F(a[0])} ${F(a[1])}L${F(b[0])} ${F(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`;
 const ci=(p,r,c,x='')=>`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="${r}" fill="${c}" ${x}/>`;
@@ -264,8 +274,9 @@ function el(a,b,pos,off,rx,ry,c){
 }
 const B='var(--body)',FA='var(--far)',P='var(--prop)',P2='var(--prop2)',BD='var(--band)';
 function figure(ex,t){
-  const k=ex.k, n=k.length; let p;
-  if(ex.loop){const x=(t*n)%n,i=Math.floor(x);p=mix(k[i],k[(i+1)%n],x-i);} else p=mix(k[0],k[1],t);
+  const k=ex.k, n=k.length; let p,ka=k[0],kb=k[1],x=t;
+  if(ex.loop){const y=(t*n)%n,i=Math.floor(y);ka=k[i];kb=k[(i+1)%n];x=y-i;p=mix(ka,kb,x);} else p=mix(k[0],k[1],t);
+  const pa=mix(ka,ka,0),pb=mix(kb,kb,0);
   const mu=m=>ex.p.includes(m)?'var(--m1)':ex.q.includes(m)?'var(--m2)':'';
   const pr=ex.pr||{}; let back='',s='',front='';
   back+=pr.mat?re(30,198,240,6,P,3):'';
@@ -296,7 +307,8 @@ function figure(ex,t){
     s+=E2(c,sy+4,14,5,'trap')+E2(c-9,sy+13,9,7,'pec')+E2(c+9,sy+13,9,7,'pec')+E2(c-12,sy+24,6,15,'dos')+E2(c+12,sy+24,6,15,'dos')+E2(c,sy+39,6,14,'abs')+E2(c-12,sy+42,4,11,'obl')+E2(c+12,sy+42,4,11,'obl');
     for(const g of [-1,1]){
       const S=[c+g*20,sy],ar=g<0?p.a2:p.a,fo=g<0?p.f2:p.f,W=[c+g*ar[0],ar[1]],H=[c+g*9,hy+4],A=[c+g*fo[0],fo[1]];
-      const o1=ik(S,W,UA,1),o2=ik(S,W,UA,-1),arm=(o1.m[0]-o2.m[0])*g>0?o1:o2;
+      const out=(o,w)=>(ik(o,w,UA,1).m[0]-ik(o,w,UA,-1).m[0])*g>0?1:-1, at=q=>{const h=g<0?q.a2:q.a;return [q.h[0]+g*h[0],h[1]]}, sh=q=>[q.h[0]+g*20,q.h[1]-TO];
+      const arm=ex.lin?ik(S,W,UA,out(S,W)):limb(sh(pa),at(pa),sh(pb),at(pb),S,W,x,UA,out);
       let K,Z; if(p.sit){K=[c+g*p.kx,hy+10];Z=A;} else if(p.kneel){K=[c+g*9,hy+41];Z=[c+g*9,hy+44];} else if(p.bend){const q1=ik(H,A,TH,1),q2=ik(H,A,TH,-1),q=(q1.m[0]-q2.m[0])*g>0?q1:q2;K=q.m;Z=q.e;} else {K=[(H[0]+A[0])/2+g*2,(H[1]+A[1])/2];Z=A;}
       s+=ln(H,K,17,B)+ln(K,Z,13,B)+(p.kneel?'':ln(Z,[Z[0]+g*5,Z[1]+3],9,B));
       if(mu('qua')&&!p.sit) s+=el(H,K,.55,0,15,5.5,mu('qua')); if(mu('mol')) s+=el(K,Z,.35,g*2,11,4.5,mu('mol')); if(mu('fes')&&!p.sit) s+=ci([c+g*13,hy+3],7,mu('fes'));
@@ -315,7 +327,8 @@ function figure(ex,t){
     return back+s+front;
   }
   const u=a=>[Math.sin(a*rad),-Math.cos(a*rad)], T=u(p.t), H=p.h, S=[H[0]+T[0]*TO,H[1]+T[1]*TO], N=u(p.t+p.n), hd=[S[0]+N[0]*22,S[1]+N[1]*22];
-  const arm=ik(S,p.a,UA,1), arm2=ik(S,p.a2,UA,1), leg=ik(H,p.f,TH,-1), leg2=ik(H,p.f2,TH,-1);
+  const so=q=>[q.h[0]+Math.sin(q.t*rad)*TO,q.h[1]-Math.cos(q.t*rad)*TO], Sa=so(pa),Sb=so(pb);
+  const arm=limb(Sa,pa.a,Sb,pb.a,S,p.a,x,UA,1), arm2=limb(Sa,pa.a2,Sb,pb.a2,S,p.a2,x,UA,1), leg=limb(pa.h,pa.f,pb.h,pb.f,H,p.f,x,TH,-1,1), leg2=limb(pa.h,pa.f2,pb.h,pb.f2,H,p.f2,x,TH,-1,1);
   const toe=(e,a)=>[e[0]+Math.cos(a*rad)*13,e[1]+Math.sin(a*rad)*13+(Math.abs(a)<20?3:0)];
   const nb=[-(-T[1]),0], bk=(q,o)=>[q[0]+T[1]*o,q[1]-T[0]*o]; // bk : vers l'arriere du buste
   if(pr.seat){back+=ln(bk(H,22),bk(S,20),11,P)+ln([H[0]-12,H[1]+17],[H[0]+26,H[1]+17],11,P)+re(H[0]-2,H[1]+22,9,Math.max(0,179-H[1]),P2,1);}
@@ -325,7 +338,7 @@ function figure(ex,t){
   if(pr.rail) back+=ln([70,186],[262,186],7,P)+re(260,120,16,81,P,4)+re(H[0]-15,H[1]+9,30,8,P2,3);
   if(pr.tread) back+=re(80,194,140,10,P,4)+ln([222,196],[232,84],7,P)+ln([232,84],[214,90],7,P2);
   if(pr.bike) back+=ln([125,130],[165,165],7,P)+ln([165,165],[215,180],7,P)+ln([215,180],[200,94],7,P)+ci([215,178],22,P)+ci([165,165],9,P2)+ln([108,126],[140,126],9,P2)+ln([165,165],[120,200],7,P)+ln(p.f,p.f2,4,P2);
-  if(pr.rings) back+=ln([arm.e[0],-35],[arm.e[0],arm.e[1]-14],3,P2)+`<circle cx="${F(arm.e[0])}" cy="${F(arm.e[1]-7)}" r="8" fill="none" stroke="${P2}" stroke-width="4"/>`;
+  if(pr.rings) for(const [m,o] of [[arm2,8],[arm,0]]){const c=[m.e[0]+o,m.e[1]-(o?5:0)];back+=ln([pr.rings+o,-35],[c[0],c[1]-9],3.5,P2)+`<circle cx="${F(c[0])}" cy="${F(c[1])}" r="9" fill="none" stroke="${P2}" stroke-width="4"/>`;}
   if(pr.cable) back+=re(pr.cable[0]-4,pr.cable[1]-6,12,207-pr.cable[1],P,3)+ln(pr.cable,arm.e,2.5,P2);
   if(pr.cableF) back+=re(pr.cableF[0]-4,30,12,171,P,3)+ln(pr.cableF,leg.e,2.5,P2);
   if(pr.plate){const a=p.toe*rad;front+=ln([leg.e[0]+10-Math.cos(a)*14,leg.e[1]-Math.sin(a)*14-4],[leg.e[0]+10+Math.cos(a)*26,leg.e[1]+Math.sin(a)*26-4],8,P2);}

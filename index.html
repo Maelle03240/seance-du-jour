@@ -474,7 +474,7 @@ function vbox(e){
 </script><script>
 {
 const $=i=>document.getElementById(i), KEY='seance.v1', DAY=864e5;
-const def={u:0,place:'h',dur:30,zone:'auto',warm:true,stretch:false,skill:true,light:false,vol:2,auto:true,rest:{},mine:[],bias:0,kg:{},hidden:{},steps:{pull:4,ls:0,hs:0},
+const def={u:0,place:'h',dur:30,zone:'auto',warm:true,stretch:false,skill:true,light:false,vol:2,auto:true,loud:false,rest:{},mine:[],bias:0,kg:{},hidden:{},steps:{pull:4,ls:0,hs:0},
   equip:{h:Object.keys(GEAR),a:[]}};
 let S={...def}, H=[], act=null, tab='seance', plan=null, playing=!matchMedia('(prefers-reduced-motion:reduce)').matches, filt='', q='', pick=-1, toastT;
 let cloud=null;
@@ -671,7 +671,7 @@ function vSeance(){
   <h2>On travaille quoi ?</h2><div class="zones">${Object.keys(ZONE).map(k=>`<button data-a="zone" data-v="${k}" aria-pressed="${S.zone===k}" style="background:${ZONE[k].c}"><b>${ZONE[k].n}${k==='auto'&&au?`<small>${ZONE[au[0]].n}</small>`:''}</b><svg viewBox="${vbox(E[ZONE[k].ex])}" aria-hidden="true">${figure(E[ZONE[k].ex],1)}</svg></button>`).join('')}</div>
   <h2>Mes programmes</h2><div class="progs">${Object.keys(PROG).map(k=>`<button data-a="prog" data-v="${k}" style="background:${ZONE[PROG[k].zone].c}">${figs(PROG[k].ex)}<span><b>${PROG[k].n}</b><small>${[...new Set([mins(program(k,'o')),mins(program(k,'b'))])].join(' ou ')} min</small></span></button>`).join('')}${S.mine.map((x,i)=>`<button data-a="prog" data-v="m${i}" style="background:${(ZONE[x.zone]||ZONE.tout).c}">${figs(x.L[0]?.id)}<span><b>${esc(x.n)}</b><small>${x.L.length} exercices</small></span></button>`).join('')}</div>
   ${S.dur===5?'':`<h2>J’ajoute</h2><div class="chips">${chip(S.warm,'tog','warm','Échauffement')}${chip(S.stretch,'tog','stretch','Étirements')}${chip(S.skill,'tog','skill','Tractions, L-sit, handstand')}${chip(S.light,'tog','light','Jambes légères')}</div>`}
-  <h2>Chrono</h2>${sons()}<div class="chips one" style="margin-top:10px">${chip(S.auto,'tog','auto','Départ automatique')}</div>
+  <h2>Chrono</h2>${sons()}<div class="chips one" style="margin-top:10px">${chip(S.auto,'tog','auto','Départ automatique')}${navigator.audioSession?chip(S.loud,'loud','','Sonner en silencieux (coupe la musique)'):''}</div>
   </section><div class="cta"><button class="go" data-a="make">Voir ma séance</button></div>`;
 }
 function vPlan(){
@@ -759,7 +759,7 @@ function sheet(h){$('sheet').innerHTML=h+'<button class="alt" data-a="close">Fer
 let ac;
 // Sons doux a l'attaque, un peu plus aigus que la musique pour ressortir sans crier, plafonnes a 55 %
 const VOL=[0,.12,.3,.55], VN=['muet','doux','normal','fort'];
-const sound=()=>{try{if(navigator.audioSession)navigator.audioSession.type='ambient';}catch{}try{ac=ac||new AudioContext();ac.resume();}catch{}awake();};
+const sound=()=>{try{if(navigator.audioSession)navigator.audioSession.type=S.loud?'playback':'ambient';}catch{}try{ac=ac||new AudioContext();ac.resume();}catch{}awake();};
 const NOTE={tick:[[880,0]],go:[[784,0],[1175,.22]],end:[[1175,0],[784,.22]],half:[[988,0],[988,.28]],win:[[784,0],[988,.22],[1175,.44]]};
 function play(n){
   const v=VOL[S.vol]??VOL[1]; if(v&&ac)try{if(ac.state!=='running')ac.resume();for(const [f,d] of NOTE[n]){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+d;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(n==='tick'?v*.7:v,t+.03);g.gain.linearRampToValueAtTime(0,t+.24);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26);}}catch{}
@@ -837,6 +837,7 @@ const A={
   work(){sound();timer('ready',5);keep();render()}, now(){sound();go();keep();render()}, unready(){act.t=null;keep();render()},
   pause(){const t=act.t;if(t&&t.paused==null)t.paused=Math.max(1000,t.end-Date.now());keep();render()},
   unpause(){sound();const t=act.t;if(t?.paused!=null){t.end=Date.now()+t.paused;delete t.paused;}lastS=0;keep();render()},
+  loud(){S.loud=!S.loud;saveS();render();sound();setTimeout(()=>play('go'),150)},
   vol(v){S.vol=v==='next'?(S.vol+1)%4:+v;saveS();render();sound();if(act)toast('Son '+VN[S.vol]);setTimeout(()=>play('go'),60)},
   did(){sound();did()}, skiprest(){sound();arm(3);keep();render()}, add(v){
     const t=act.t,n=Math.max(10,Math.min(240,(t.tot===10&&+v>0?0:t.tot)+ +v)),dx=n-t.tot;t.tot=n;

@@ -277,6 +277,11 @@ pikebox:{n:'V inversé, pieds surélevés',sl:'hs',w:'sh',s:20,goal:'3 × 30 s',
 kickup:{n:'Montées une jambe vers le mur',sl:'hs',w:'sh',side:1,min:2,r:[4,6],goal:'5 montées contrôlées',p:['epa'],q:['fes','abs'],c:['Mains à une main du mur, une jambe tendue en l’air.','Petite impulsion de l’autre jambe, bras verrouillés.','Contrôle la redescente. Dégage l’espace autour.'],pr:{wallR:236},
  k:[{h:[150,115],t:115.6,a:[206,194],f:[82,72],f2:[125,192],toe:-140,toe2:20},{h:[176,87],t:155,a:[206,194],f:[168,6],f2:[112,128],toe:-100,toe2:170}]},
 
+ringpike:{n:'Montée en V, pieds dans les anneaux',sl:'hs',w:'h',need:['anneaux'],rh:'bas',r:[5,10],goal:'3 × 8 lentes',p:['abs','epa'],q:['trap'],c:['Anneaux à 30 ou 40 cm du sol. En planche, un pied dans chaque anneau.','Monte les fesses au-dessus des épaules, jambes tendues.','Redescends lentement, sans creuser le dos.'],pr:{ringL:95},
+ k:[{h:[146.8,146.5],t:80.6,a:[206,194],f:[66,160],toe:90},{h:[171,88],t:150,a:[206,194],f:[125,154],toe:60}]},
+ringhs:{n:'Handstand en L, pieds dans les anneaux',sl:'hs',w:'h',need:['anneaux'],rh:'hanche',min:2,s:15,goal:'3 × 20 s',p:['epa'],q:['trap','abs','tri'],c:['Anneaux à hauteur de hanches. Pars en planche, puis recule les mains.','Fesses au-dessus des épaules, bras verrouillés, pousse le sol.','Pour sortir : avance les mains jusqu’en planche, puis sors un pied à la fois.'],pr:{ringL:100},
+ k:[{h:[177,87],t:155,a:[206,194],f:[98,102],toe:80},{h:[178,84],t:156,a:[206,194],f:[98,101],toe:80}]},
+
 jacks:{n:'Jumping jacks',sl:'cardio',v:'f',w:'sh',s:40,d:1.1,p:['mol','epa'],q:['qua'],c:['Atterris en souplesse sur l’avant du pied.','Version silencieuse : un pas sur le côté à la fois.'],
  k:[{h:[150,112],a:[26,110],f:[9,193]},{h:[150,114],a:[34,1],f:[38,190]}]},
 climbers:{n:'Mountain climbers',sl:'cardio',w:'sh',s:30,d:1.1,p:['abs','qua'],q:['epa'],c:['Épaules au-dessus des mains.','Ramène un genou après l’autre, bassin bas.','Va à un rythme que tu peux tenir.'],
@@ -428,6 +433,7 @@ function figure(ex,t){
   if(pr.tread) back+=re(80,194,140,10,P,4)+ln([222,196],[232,84],7,P)+ln([232,84],[214,90],7,P2);
   if(pr.bike) back+=ln([125,130],[165,165],7,P)+ln([165,165],[215,180],7,P)+ln([215,180],[200,94],7,P)+ci([215,178],22,P)+ci([165,165],9,P2)+ln([108,126],[140,126],9,P2)+ln([165,165],[120,200],7,P)+ln(p.f,p.f2,4,P2);
   if(pr.rings) for(const [m,o] of [[arm2,8],[arm,0]]){const c=[m.e[0]+o,m.e[1]-(o?5:0)];back+=ln([pr.rings+o,-35],[c[0],c[1]-9],3.5,P2)+`<circle cx="${F(c[0])}" cy="${F(c[1])}" r="9" fill="none" stroke="${P2}" stroke-width="4"/>`;}
+  if(pr.ringL) for(const [m,o] of [[leg2,7],[leg,0]])back+=ln([pr.ringL+o,-35],[m.e[0]+o,m.e[1]-14],3.5,P2)+`<circle cx="${F(m.e[0]+o)}" cy="${F(m.e[1]-4)}" r="10" fill="none" stroke="${P2}" stroke-width="4"/>`;
   if(pr.cable) back+=re(pr.cable[0]-4,pr.cable[1]-6,12,207-pr.cable[1],P,3)+ln(pr.cable,arm.e,2.5,P2);
   if(pr.cableF) back+=re(pr.cableF[0]-4,30,12,171,P,3)+ln(pr.cableF,leg.e,2.5,P2);
   if(pr.plate){const a=p.toe*rad;front+=ln([leg.e[0]+10-Math.cos(a)*14,leg.e[1]-Math.sin(a)*14-4],[leg.e[0]+10+Math.cos(a)*26,leg.e[1]+Math.sin(a)*26-4],8,P2);}
@@ -527,7 +533,7 @@ const ZONE={
  dos:{n:'Épaules et dos',c:'#4fdac6',ex:'pulldown',seq:['pullV','pushV','pullH','pushV:latraise','pullH','bic','core'],w:['jacks','armcirc','pike'],e:['sDos','sPec','sTri'],g:['pull','hs'],five:['bandpd','pike','bandrow','latraise','pullapart','hang','plank']},
  abs:{n:'Abdos',c:'#ffb648',ex:'deadbug',seq:['core','core','core','core','core'],w:['jacks','hingebw'],e:['sDos','sPsoas'],g:['ls'],five:['deadbug','ballcrunch','hollow','plank','kneeraise','ballplank','climbers','compress']}
 };
-const GOAL5={pull:['hang','ringpull','neg','bandrow','ringrow','pulldown','cabrow','hollow'],hs:['poignets','pike','shtap','crow','pikebox','hollow','pikepu','ringsup','wallwalk','kickup'],ls:['compress','support','hollow','tuck','ringsup','plank']};
+const GOAL5={pull:['hang','ringpull','neg','bandrow','ringrow','pulldown','cabrow','hollow'],hs:['poignets','pike','shtap','ringpike','crow','pikebox','hollow','pikepu','ringsup','wallwalk','ringhs','kickup'],ls:['compress','support','hollow','tuck','ringsup','plank']};
 const SCOL={squat:'bas',uni:'bas',calf:'bas',hinge:'fes',glut:'fes',pushH:'haut',pushV:'haut',tri:'haut',hs:'haut',pullV:'dos',pullH:'dos',bic:'dos',pull:'dos',core:'abs',ls:'abs',warm:'auto',cardio:'auto'};
 const col=e=>e.sl==='stretch'?'#a3e58a':ZONE[SCOL[e.sl]].c;
 const HALF={bas:'b',fes:'b',haut:'h',dos:'h',abs:'a',tout:'t'};

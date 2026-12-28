@@ -59,7 +59,7 @@ const ZONE={
  dos:{n:'Épaules et dos',c:'#4fdac6',ex:'pulldown',seq:['pullV','pushV','pullH','pushV:latraise','pullH','bic','core'],w:['jacks','armcirc','pike'],e:['sDos','sPec','sTri'],g:['pull','hs'],five:['bandpd','pike','bandrow','latraise','pullapart','hang','plank']},
  abs:{n:'Abdos',c:'#ffb648',ex:'deadbug',seq:['core','core','core','core','core'],w:['jacks','hingebw'],e:['sDos','sPsoas'],g:['ls'],five:['deadbug','ballcrunch','hollow','plank','kneeraise','ballplank','climbers','compress']}
 };
-const GOAL5={pull:['hang','ringpull','neg','bandrow','ringrow','pulldown','cabrow','hollow'],hs:['poignets','pike','shtap','crow','pikebox','hollow','pikepu','ringsup','wallwalk','kickup'],ls:['compress','support','hollow','tuck','ringsup','plank']};
+const GOAL5={pull:['hang','ringpull','neg','bandrow','ringrow','pulldown','cabrow','hollow'],hs:['poignets','pike','shtap','ringpike','crow','pikebox','hollow','pikepu','ringsup','wallwalk','ringhs','kickup'],ls:['compress','support','hollow','tuck','ringsup','plank']};
 const SCOL={squat:'bas',uni:'bas',calf:'bas',hinge:'fes',glut:'fes',pushH:'haut',pushV:'haut',tri:'haut',hs:'haut',pullV:'dos',pullH:'dos',bic:'dos',pull:'dos',core:'abs',ls:'abs',warm:'auto',cardio:'auto'};
 const col=e=>e.sl==='stretch'?'#a3e58a':ZONE[SCOL[e.sl]].c;
 const HALF={bas:'b',fes:'b',haut:'h',dos:'h',abs:'a',tout:'t'};

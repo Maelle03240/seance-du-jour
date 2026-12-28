@@ -75,7 +75,7 @@ machrow:{n:'Rowing machine appui poitrine',sl:'pullH',w:'s',kg:1,r:[8,12],p:['do
  k:[{h:[120,145],t:8,a:[184,102],f:[160,193]},{h:[120,145],t:8,a:[150,110],f:[160,193]}]},
 bandrow:{n:'Rowing élastique assis',sl:'pullH',w:'h',need:['elast'],r:[12,15],p:['dos','trap'],q:['bic'],c:['Élastique autour des pieds, dos droit.','Tire les mains vers le nombril.','Serre les omoplates 2 secondes.'],pr:{band:[192,180],mat:1},
  k:[{h:[110,186],t:10,a:[174,146],f:[188,188],toe:-90},{h:[110,186],t:-5,a:[128,150],f:[188,188],toe:-90}]},
-ringrow:{n:'Rowing aux anneaux',sl:'pullH',w:'h',need:['anneaux'],r:[6,12],p:['dos','trap'],q:['bic','abs'],c:['Paumes face à face, coudes le long du corps : tire les anneaux vers tes côtes.','Corps droit comme une planche.','Plus tu es à l’horizontale, plus c’est dur. Accroche à un point solide.'],vb:'42 40 210 175',pr:{rings:110},
+ringrow:{n:'Rowing aux anneaux',sl:'pullH',w:'h',need:['anneaux'],rh:'hanche',r:[6,12],p:['dos','trap'],q:['bic','abs'],c:['Paumes face à face, coudes le long du corps : tire les anneaux vers tes côtes.','Corps droit comme une planche.','Plus tu es à l’horizontale, plus c’est dur. Accroche à un point solide.'],vb:'42 40 210 175',pr:{rings:110},
  k:[{h:[142.1,169.5],t:-77,a:[96,100],f:[222,188],toe:-70},{h:[153.2,143.4],t:-57,a:[124,107],f:[222,188],toe:-60}]},
 pullapart:{lin:1,iso:1,n:'Écarté élastique',sl:'pullH',v:'f',w:'h',need:['elast'],r:[15,20],p:['trap','epa'],q:[],c:['Élastique léger devant toi, bras tendus.','Écarte jusqu’à toucher la poitrine.','Parfait contre les épaules enroulées du bureau.'],pr:{bandHH:1},
  k:[{h:[150,112],a:[16,60],f:[12,193]},{h:[150,112],a:[76,58],f:[12,193]}]},
@@ -188,6 +188,34 @@ vsit:{n:'Relevé en V',sl:'core',lv:2,w:'sh',s:30,p:['abs'],q:['qua'],c:['Bras e
  k:[{h:[150,188],t:-88,a:[36,180],f:[231,184],toe:-60},{h:[150,188],t:-38,a:[166,124],f:[222,150],toe:-40}]},
 toetap:{n:'Crunch tenu, pointes au sol',sl:'core',w:'sh',s:30,d:2,p:['abs'],q:[],c:['Garde les épaules décollées.','Descends un pied puis l’autre, genoux pliés.'],pr:{mat:1},
  k:[{h:[150,188],t:-66,a:[84,144],f:[191,147],f2:[190,190],toe:-30},{h:[150,188],t:-66,a:[84,144],f:[190,190],f2:[191,147],toe:20,toe2:-30}]},
+
+// ---- Anneaux (rh : hauteur de reglage, pour ne pas les deplacer sans arret)
+ringpull:{n:'Traction aux anneaux, pieds au sol',sl:'pullV',w:'h',need:['anneaux'],rh:'haut',r:[6,12],p:['dos','bic'],q:['avb','trap'],c:['Anneaux hauts, assieds-toi dessous, pieds au sol.','Tire les coudes vers les côtes, menton aux anneaux.','Aide-toi des jambes juste ce qu’il faut.'],pr:{rings:140},
+ k:[{h:[140,166],t:-3,a:[139,51],f:[184,193]},{h:[146,119],t:-5,a:[153,55],f:[178,193]}]},
+ringpush:{n:'Pompes aux anneaux',sl:'pushH',lv:3,w:'h',need:['anneaux'],rh:'bas',r:[4,10],p:['pec','tri'],q:['epa','abs'],c:['Anneaux près du sol, corps droit.','Garde les anneaux près de toi, coudes vers l’arrière.','Trop dur ? Monte les anneaux ou pose les genoux.'],pr:{rings:197},
+ k:[{h:[142.6,142.9],t:56.6,a:[196,168],f:[74,188],toe:90},{h:[154.2,171.5],t:78.5,a:[200,166],f:[74,188],toe:90}]},
+ringsup:{n:'Appui aux anneaux',sl:'ls',v:'f',w:'h',need:['anneaux'],rh:'hanche',s:10,goal:'3 × 20 s',p:['epa','tri'],q:['pec','abs'],c:['Anneaux à hauteur de hanches, monte bras tendus.','Colle les anneaux aux cuisses, épaules basses.','Garde un pied au sol pour alléger.'],pr:{ringF:1},
+ k:[{h:[150,104],a:[30,102],f:[7,181]},{h:[150,101],a:[30,101],f:[7,178]}]},
+ringdip:{n:'Dips aux anneaux, pieds au sol',sl:'tri',lv:2,w:'h',need:['anneaux'],rh:'hanche',r:[5,10],p:['tri','pec'],q:['epa'],c:['En appui bras tendus, pieds posés devant.','Descends en pliant les coudes vers l’arrière.','Arrête quand les épaules arrivent à hauteur des coudes.'],pr:{rings:152},
+ k:[{h:[146,120],t:3,a:[153,118],f:[188,190]},{h:[142,146],t:8,a:[156,120],f:[188,190]}]},
+ringcurl:{n:'Curl biceps aux anneaux',sl:'bic',iso:1,w:'h',need:['anneaux'],rh:'hanche',r:[8,12],p:['bic'],q:['avb','dos'],c:['Penché en arrière, bras tendus, paumes vers toi.','Plie les coudes : amène les mains vers le front.','Coudes hauts et fixes. Plus tu es debout, plus c’est facile.'],pr:{rings:128},el:-1,vb:'62 20 190 195',
+ k:[{h:[152.5,144.6],t:-58,a:[126,62],f:[222,188],toe:-70},{h:[171.5,123.4],t:-38,a:[143,52],f:[222,188],toe:-40}]},
+ringtri:{n:'Extension triceps aux anneaux',sl:'tri',iso:1,w:'h',need:['anneaux'],rh:'hanche',st:1,r:[8,12],p:['tri'],q:['epa','abs'],c:['Penché en avant, bras tendus sur les anneaux.','Plie seulement les coudes, le front va vers les mains.','Repousse en tendant les bras, corps droit.'],pr:{rings:214},el:-1,vb:'58 20 200 195',
+ k:[{h:[126.7,120.5],t:35,a:[204,107],f:[80,188],toe:60},{h:[144.3,137.7],t:52,a:[216,104],f:[80,188],toe:70}]},
+ringroll:{n:'Roulé d’abdos aux anneaux',sl:'core',lv:2,w:'h',need:['anneaux'],rh:'bas',r:[5,10],p:['abs'],q:['epa','dos'],c:['À genoux, mains dans les anneaux, bras tendus.','Avance les mains devant toi, fesses serrées.','Reviens avant que le bas du dos se creuse.'],pr:{rings:180,mat:1},vb:'44 50 220 165',
+ k:[{h:[104,150],t:35,a:[162,152],f:[62,190],toe:180},{h:[128,160],t:72,a:[236,124],f:[62,190],toe:180}]},
+
+// ---- Handstand
+poignets:{n:'Échauffement des poignets',sl:'warm',w:'sh',s:40,p:['avb'],q:['epa'],c:['À quatre pattes, doigts écartés vers l’avant.','Avance et recule les épaules au-dessus des mains.','Fais aussi quelques passages doigts vers les genoux.'],pr:{mat:1},
+ k:[{h:[116,152],t:78,a:[190,194],f:[82,190],toe:180},{h:[141,152],t:80,a:[190,194],f:[92,190],toe:180}]},
+shtap:{n:'Planche, touches d’épaules',sl:'core',w:'sh',s:30,d:3,loop:1,p:['abs','epa'],q:['obl'],c:['En planche bras tendus, pieds écartés.','Touche une épaule puis l’autre.','Le bassin ne bouge pas : va lentement.'],
+ k:[{h:[142,160],t:69.5,a:[200,194],a2:[204,194],f:[66,188],toe:90},{h:[142,160],t:69.5,a:[208,152],a2:[204,194],f:[66,188],toe:90},{h:[142,160],t:69.5,a:[200,194],a2:[204,194],f:[66,188],toe:90},{h:[142,160],t:69.5,a:[200,194],a2:[210,154],f:[66,188],toe:90}]},
+crow:{n:'Corbeau',sl:'hs',w:'sh',s:10,goal:'3 × 15 s',p:['epa','avb'],q:['abs','tri'],c:['Accroupi, genoux posés sur l’arrière des bras.','Penche-toi en avant jusqu’à décoller les pieds.','Regarde devant tes mains, coussin sous le visage.'],
+ k:[{h:[146,136],t:100,a:[190,194],f:[142,190],toe:20},{h:[150,118],t:113,a:[190,194],f:[142,156],toe:160}]},
+pikebox:{n:'V inversé, pieds surélevés',sl:'hs',w:'sh',s:20,goal:'3 × 30 s',p:['epa'],q:['trap','abs'],c:['Pieds sur une chaise stable, mains au sol.','Monte les fesses au-dessus des épaules.','Pousse le sol, bras tendus.'],pr:{bench:[48,153,58]},
+ k:[{h:[144,92],t:148,a:[181,194],f:[86,145],toe:50},{h:[146,87],t:150,a:[181,194],f:[86,145],toe:50}]},
+kickup:{n:'Montées une jambe vers le mur',sl:'hs',w:'sh',side:1,min:2,r:[4,6],goal:'5 montées contrôlées',p:['epa'],q:['fes','abs'],c:['Mains à une main du mur, une jambe tendue en l’air.','Petite impulsion de l’autre jambe, bras verrouillés.','Contrôle la redescente. Dégage l’espace autour.'],pr:{wallR:236},
+ k:[{h:[150,115],t:115.6,a:[206,194],f:[82,72],f2:[125,192],toe:-140,toe2:20},{h:[176,87],t:155,a:[206,194],f:[168,6],f2:[112,128],toe:-100,toe2:170}]},
 
 jacks:{n:'Jumping jacks',sl:'cardio',v:'f',w:'sh',s:40,d:1.1,p:['mol','epa'],q:['qua'],c:['Atterris en souplesse sur l’avant du pied.','Version silencieuse : un pas sur le côté à la fois.'],
  k:[{h:[150,112],a:[26,110],f:[9,193]},{h:[150,114],a:[34,1],f:[38,190]}]},
@@ -313,6 +341,7 @@ function figure(ex,t){
       s+=ln(H,K,17,B)+ln(K,Z,13,B)+(p.kneel?'':ln(Z,[Z[0]+g*5,Z[1]+3],9,B));
       if(mu('qua')&&!p.sit) s+=el(H,K,.55,0,15,5.5,mu('qua')); if(mu('mol')) s+=el(K,Z,.35,g*2,11,4.5,mu('mol')); if(mu('fes')&&!p.sit) s+=ci([c+g*13,hy+3],7,mu('fes'));
       if(pr.bandTop) front+=ln([c+g*4,-8],arm.e,4,BD);
+      if(pr.ringF) back+=ln([arm.e[0]+g*2,-35],[arm.e[0]+g*2,arm.e[1]-14],3.5,P2)+`<circle cx="${F(arm.e[0]+g*2)}" cy="${F(arm.e[1]-4)}" r="10" fill="none" stroke="${P2}" stroke-width="4"/>`;
       if(pr.bandF) front+=ln([c+g*14,199],arm.e,4,BD);
       front+=ln(S,arm.m,12,B)+ln(arm.m,arm.e,10,B)+ci(arm.e,6,B);
       if(mu('epa')) front+=ci(S,8,mu('epa'));
@@ -328,7 +357,7 @@ function figure(ex,t){
   }
   const u=a=>[Math.sin(a*rad),-Math.cos(a*rad)], T=u(p.t), H=p.h, S=[H[0]+T[0]*TO,H[1]+T[1]*TO], N=u(p.t+p.n), hd=[S[0]+N[0]*22,S[1]+N[1]*22];
   const so=q=>[q.h[0]+Math.sin(q.t*rad)*TO,q.h[1]-Math.cos(q.t*rad)*TO], Sa=so(pa),Sb=so(pb);
-  const arm=limb(Sa,pa.a,Sb,pb.a,S,p.a,x,UA,1), arm2=limb(Sa,pa.a2,Sb,pb.a2,S,p.a2,x,UA,1), leg=limb(pa.h,pa.f,pb.h,pb.f,H,p.f,x,TH,-1,1), leg2=limb(pa.h,pa.f2,pb.h,pb.f2,H,p.f2,x,TH,-1,1);
+  const arm=limb(Sa,pa.a,Sb,pb.a,S,p.a,x,UA,ex.el||1), arm2=limb(Sa,pa.a2,Sb,pb.a2,S,p.a2,x,UA,ex.el||1), leg=limb(pa.h,pa.f,pb.h,pb.f,H,p.f,x,TH,-1,1), leg2=limb(pa.h,pa.f2,pb.h,pb.f2,H,p.f2,x,TH,-1,1);
   const toe=(e,a)=>[e[0]+Math.cos(a*rad)*13,e[1]+Math.sin(a*rad)*13+(Math.abs(a)<20?3:0)];
   const nb=[-(-T[1]),0], bk=(q,o)=>[q[0]+T[1]*o,q[1]-T[0]*o]; // bk : vers l'arriere du buste
   if(pr.seat){back+=ln(bk(H,22),bk(S,20),11,P)+ln([H[0]-12,H[1]+17],[H[0]+26,H[1]+17],11,P)+re(H[0]-2,H[1]+22,9,Math.max(0,179-H[1]),P2,1);}
@@ -370,7 +399,7 @@ function vbox(e){
       for(const q of [p.h,p.a,p.f,p.a2||p.a,p.f2||p.f,S,hd]){xs.push(q[0]-20,q[0]+20);ys.push(q[1]-18);}}
   }
   if(pr.bench) xs.push(pr.bench[0],pr.bench[0]+pr.bench[2]); if(pr.wall) xs.push(pr.wall-22); if(pr.cable){xs.push(pr.cable[0]+10);ys.push(pr.cable[1]-8);}
-  if(pr.wallR) xs.push(pr.wallR+16); if(pr.cableF) xs.push(256); if(pr.barTop) xs.push(32,268); if(pr.tread) ys.push(76); if(pr.ball) xs.push(pr.ball[0]+30); if(pr.ballF) xs.push(256); if(pr.rail) xs.push(278); if(pr.rings||pr.cabF) ys.push(-35);
+  if(pr.wallR) xs.push(pr.wallR+16); if(pr.cableF) xs.push(256); if(pr.barTop) xs.push(32,268); if(pr.tread) ys.push(76); if(pr.ball) xs.push(pr.ball[0]+30); if(pr.ballF) xs.push(256); if(pr.rail) xs.push(278); if(pr.cabF) ys.push(-35);
   let x=Math.max(0,Math.min(...xs)),X=Math.min(300,Math.max(...xs)),y=Math.max(-35,Math.min(...ys)),h=215-y,w=X-x;
   if(h<w*.62){h=w*.62;y=215-h;} if(w<h*1.15){const m=(x+X)/2;w=h*1.15;x=m-w/2;}
   return e.vb=[x,y,w,h].map(F).join(' ');

@@ -38,11 +38,12 @@ const gym=()=>S.place==='s';
 const has=e=>gym()?e.w.includes('s')&&!S.hidden[e.id]:e.w.includes('h')&&(e.need||[]).every(x=>S.equip[S.place].includes(x));
 const last=id=>hist().find(x=>(x.ex||[]).includes(id))?.ts||0;
 const lastSlot=s=>hist().find(x=>(x.sl||[]).includes(s))?.ts||0;
-const pool=s=>Object.values(E).filter(e=>e.sl===s&&has(e));
+const ready=e=>!e.min||S.steps.hs>=e.min;
+const pool=s=>Object.values(E).filter(e=>e.sl===s&&has(e)&&ready(e));
 // Gros exercices avant les exercices cibles ; on garde ceux deja faits pour pouvoir progresser dessus.
 // Elastiques : en dernier choix, et un seul exercice par seance (la traction assistee ne compte pas)
 const band=e=>(e.need||[]).includes('elast')&&e.id!=='bandpull';
-const best=(s,used)=>pool(s).filter(e=>!used.has(e.id)&&!(band(e)&&[...used].some(i=>band(E[i])))).map((e,i)=>[(band(e)?2:0)+(e.iso||0),-last(e.id),e.lv||0,i,e]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3])[0]?.[4];
+const best=(s,used)=>pool(s).filter(e=>!used.has(e.id)&&!(band(e)&&[...used].some(i=>band(E[i])))).map((e,i)=>[(band(e)?2:0)+(e.iso||0)+(e.rh&&[...used].some(i=>E[i].rh&&E[i].rh!==e.rh)?1.5:0),-last(e.id),e.lv||0,i,e]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]||a[3]-b[3])[0]?.[4];
 function skillEx(g){
   const L=LADDER[g],s=Math.min(S.steps[g],L.length-1);
   if(gym()&&L[s]==='bandpull'&&has(E.assist))return E.assist;
@@ -58,7 +59,7 @@ const ZONE={
  dos:{n:'Épaules et dos',c:'#4fdac6',ex:'pulldown',seq:['pullV','pushV','pullH','pushV:latraise','pullH','bic','core'],w:['jacks','armcirc','pike'],e:['sDos','sPec','sTri'],g:['pull','hs'],five:['bandpd','pike','bandrow','latraise','pullapart','hang','plank']},
  abs:{n:'Abdos',c:'#ffb648',ex:'deadbug',seq:['core','core','core','core','core'],w:['jacks','hingebw'],e:['sDos','sPsoas'],g:['ls'],five:['deadbug','ballcrunch','hollow','plank','kneeraise','ballplank','climbers','compress']}
 };
-const GOAL5={pull:['hang','bandpd','neg','bandrow','ringrow','pulldown','cabrow','hollow'],hs:['pike','hollow','pikepu','plank','wallwalk'],ls:['compress','support','hollow','tuck','plank']};
+const GOAL5={pull:['hang','ringpull','neg','bandrow','ringrow','pulldown','cabrow','hollow'],hs:['poignets','pike','shtap','crow','pikebox','hollow','pikepu','ringsup','wallwalk','kickup'],ls:['compress','support','hollow','tuck','ringsup','plank']};
 const SCOL={squat:'bas',uni:'bas',calf:'bas',hinge:'fes',glut:'fes',pushH:'haut',pushV:'haut',tri:'haut',hs:'haut',pullV:'dos',pullH:'dos',bic:'dos',pull:'dos',core:'abs',ls:'abs',warm:'auto',cardio:'auto'};
 const col=e=>e.sl==='stretch'?'#a3e58a':ZONE[SCOL[e.sl]].c;
 const HALF={bas:'b',fes:'b',haut:'h',dos:'h',abs:'a',tout:'t'};
@@ -71,7 +72,7 @@ function auto(){
 }
 // A la maison, jambes et fessiers sans charge : 15 a 25 repetitions, puis une version plus dure
 const rng=e=>!gym()&&!isBand(e)&&['squat','uni','hinge','glut','calf'].includes(e.sl)&&e.id!=='bulg'?[15,25]:e.r;
-const HARD={squat:['bulg'],sumo:['bulg'],lunge:['bulg'],latlunge:['bulg'],stepup:['bulg'],bridge:['ballcurl','bulg'],heelpress:['ballcurl'],kneellift:['ballcurl'],calf:['calf1'],kneepush:['pushup']};
+const HARD={squat:['bulg'],sumo:['bulg'],lunge:['bulg'],latlunge:['bulg'],stepup:['bulg'],bridge:['ballcurl','bulg'],heelpress:['ballcurl'],kneellift:['ballcurl'],calf:['calf1'],kneepush:['pushup'],pushup:['ringpush']};
 const harder=e=>(HARD[e.id]||[]).map(i=>E[i]).find(has);
 const target=e=>e.s?e.s:Math.max(1,rng(e)[1]>5?Math.min(rng(e)[1],rng(e)[0]+S.bias):e.r[0]);
 const isBand=e=>(e.need||[]).includes('elast'), weighted=e=>!!e.kg||isBand(e), quick=it=>['warm','stretch','five','circ'].includes(it.slot);
@@ -134,7 +135,7 @@ function build(){
   return out.concat(end);
 }
 function five(ids){
-  let L=ids.map(i=>E[i]).filter(has).filter(e=>{for(const g in LADDER)if(LADDER[g].indexOf(e.id)>S.steps[g]+1)return false;return true});
+  let L=ids.map(i=>E[i]).filter(e=>has(e)&&ready(e)).filter(e=>{for(const g in LADDER)if(LADDER[g].indexOf(e.id)>S.steps[g]+1)return false;return true});
   if(!L.length)L=[E.plank,E.deadbug]; L=L.map((e,i)=>[last(e.id),i,e]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
   const b1=L.find(band); if(L.some(e=>!band(e)))L=L.filter(e=>!band(e)||e===b1&&L.filter(x=>!band(x)).length<5);
   const out=[]; for(let i=0;i<12&&secs(out)<280;i++){const e=L[i%L.length];out.push(item(e,'five',1,15,{sec:Math.min(35,e.s||35),ids}));}
@@ -143,10 +144,10 @@ function five(ids){
 function options(it){
   if(it.slot==='five')return (it.ids||[]).map(i=>E[i]).concat(pool(E[it.id].sl)).filter((e,i,a)=>has(e)&&a.indexOf(e)===i);
   if(it.slot==='circ')return pool('core');
-  if(it.slot==='warm')return [E.jacks,E.legswing,E.armcirc,E.hingebw,E.squat,E.bridge,E.pike,E.climbers];
+  if(it.slot==='warm')return [E.jacks,E.poignets,E.legswing,E.armcirc,E.hingebw,E.squat,E.bridge,E.pike,E.climbers];
   if(it.slot==='stretch')return Object.values(E).filter(e=>e.sl==='stretch');
-  if(LADDER[it.slot])return LADDER[it.slot].map(i=>E[i]).filter(has).concat(it.slot==='pull'?pool('pullV'):it.slot==='ls'?pool('core'):pool('pushV'));
-  return pool(it.slot).concat(it.slot==='squat'?pool('uni'):it.slot==='uni'?pool('squat'):it.slot==='glut'?pool('hinge'):[]);
+  if(LADDER[it.slot])return LADDER[it.slot].map(i=>E[i]).filter(has).concat(it.slot==='pull'?pool('pullV'):it.slot==='ls'?pool('core').concat(pool('ls').filter(e=>!LADDER.ls.includes(e.id))):pool('hs').filter(e=>!LADDER.hs.includes(e.id)).concat(pool('pushV')));
+  return pool(it.slot).concat(it.slot==='squat'?pool('uni'):it.slot==='uni'?pool('squat'):it.slot==='glut'?pool('hinge'):it.slot==='pushV'&&!gym()?[E.pikepu,E.pike,E.pikebox].filter(has):[]);
 }
 function swap(list,i,to){
   const it=list[i], used=list.map(x=>x.id), c=options(it).filter(e=>e.id!==it.id).sort((a,b)=>band(a)-band(b));
@@ -170,7 +171,8 @@ if(act&&!act.L.every(x=>x.log&&E[x.id]))act=null; if(plan&&!plan.every(x=>x.log&
 // ---------- Rendu ----------
 const nf=x=>String(+(+x).toFixed(2)).replace('.',',');
 const thumb=(e,t=1)=>`<svg viewBox="${vbox(e)}" aria-hidden="true" style="background:${col(e)}">${figure(e,t)}</svg>`;
-const stage=(e,x='')=>`<div class="stage" style="background:${col(e)}">${x}<svg id="fig" data-ex="${e.id}" viewBox="${vbox(e)}" role="img" aria-label="${e.n}">${figure(e,playing?0:1)}</svg><button class="pp" data-a="play" id="play">${playing?'Figer':'Animer'}</button></div>`;
+const icPlay=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${playing?'M8 6v12M16 6v12':'M8 5l11 7l-11 7z'}"/></svg>`;
+const stage=(e,x='')=>`<div class="stage" style="background:${col(e)}">${x}<svg id="fig" data-ex="${e.id}" viewBox="${vbox(e)}" role="img" aria-label="${e.n}">${figure(e,playing?0:1)}</svg><button class="pp" data-a="play" id="play" aria-label="${playing?'Figer':'Animer'} le dessin">${icPlay()}</button></div>`;
 const mus=e=>`<p class="mus"><b class="k1"></b>${e.p.map(m=>M[m]).join(', ')}${e.q.length?` <span><b class="k2"></b>${e.q.map(m=>M[m]).join(', ')}</span>`:''}</p>`;
 const tips=e=>`<ul class="tips">${e.c.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const chip=(on,a,v,l)=>`<button class="chip" aria-pressed="${!!on}" data-a="${a}" data-v="${v}">${l}</button>`;
@@ -187,31 +189,30 @@ const sons=()=>`<div class="seg">${VOL.map((_,v)=>chip(S.vol===v,'vol',v,['Muet'
 function vSeance(){
   const z=S.zone==='auto'?ZONE.auto:ZONE[S.zone], n=active().filter(x=>x[1]).length, today=active()[6][1];
   const e=E[z.ex], au=S.zone==='auto'&&S.dur!==5?auto():null;
-  return `<header class="hero" style="background:${z.c}"><div><h1>${today?'Fait pour aujourd’hui\u00a0!':S.dur===5?'5 minutes, c’est mieux que zéro':n?'On remet ça\u00a0?':'On s’y met\u00a0?'}</h1><p>${n?n+(n>1?' jours actifs':' jour actif')+' sur 7':'Une petite séance et la semaine est lancée'}</p></div><svg id="fig" data-ex="${e.id}" viewBox="${vbox(e)}" aria-hidden="true">${figure(e,1)}</svg></header>
+  return `<header class="hero" style="background:${z.c}"><div><h1>${today?'Fait pour aujourd’hui\u00a0!':S.dur===5?'5 minutes, c’est déjà bien':n?'On remet ça\u00a0?':'On s’y met\u00a0?'}</h1></div><svg id="fig" data-ex="${e.id}" viewBox="${vbox(e)}" aria-hidden="true">${figure(e,1)}</svg></header>
   <section class="pad">${week()}
   <h2>Tu es où ?</h2><div class="seg">${[['h','Chez moi'],['s','À la salle'],['a','Ailleurs']].map(x=>chip(S.place===x[0],'place',...x)).join('')}</div>
   ${gym()?'':`<details ${gearOpen?'open':''} id="gear"><summary>Mon matériel (${S.equip[S.place].length})</summary><div class="chips">${Object.keys(GEAR).map(k=>chip(S.equip[S.place].includes(k),'gear',k,GEAR[k])).join('')}</div></details>`}
   <h2>Combien de minutes ?</h2><div class="seg six">${[5,10,20,30,45,60].map(d=>chip(S.dur===d,'dur',d,d)).join('')}</div>
-  <h2>On travaille quoi ?</h2><div class="zones">${Object.keys(ZONE).map(k=>`<button data-a="zone" data-v="${k}" aria-pressed="${S.zone===k}" style="background:${ZONE[k].c}"><b>${ZONE[k].n}</b><svg viewBox="${vbox(E[ZONE[k].ex])}" aria-hidden="true">${figure(E[ZONE[k].ex],1)}</svg></button>`).join('')}</div>
+  <h2>On travaille quoi ?</h2><div class="zones">${Object.keys(ZONE).map(k=>`<button data-a="zone" data-v="${k}" aria-pressed="${S.zone===k}" style="background:${ZONE[k].c}"><b>${ZONE[k].n}${k==='auto'&&au?`<small>${ZONE[au[0]].n}</small>`:''}</b><svg viewBox="${vbox(E[ZONE[k].ex])}" aria-hidden="true">${figure(E[ZONE[k].ex],1)}</svg></button>`).join('')}</div>
   <h2>Mes programmes</h2><div class="progs">${Object.keys(PROG).map(k=>`<button data-a="prog" data-v="${k}" style="background:${ZONE[PROG[k].zone].c}">${figs(PROG[k].ex)}<span><b>${PROG[k].n}</b><small>${[...new Set([mins(program(k,'o')),mins(program(k,'b'))])].join(' ou ')} min</small></span></button>`).join('')}${S.mine.map((x,i)=>`<button data-a="prog" data-v="m${i}" style="background:${(ZONE[x.zone]||ZONE.tout).c}">${figs(x.L[0]?.id)}<span><b>${esc(x.n)}</b><small>${x.L.length} exercices</small></span></button>`).join('')}</div>
-  ${au?`<p class="why">Aujourd’hui je propose <b>${ZONE[au[0]].n.toLowerCase()}</b> : ${au[1]}.</p>`:''}
   ${S.dur===5?'':`<h2>J’ajoute</h2><div class="chips">${chip(S.warm,'tog','warm','Échauffement')}${chip(S.stretch,'tog','stretch','Étirements')}${chip(S.skill,'tog','skill','Tractions, L-sit, handstand')}${chip(S.light,'tog','light','Jambes légères')}</div>`}
   <h2>Chrono</h2>${sons()}<div class="chips one" style="margin-top:10px">${chip(S.auto,'tog','auto','Départ automatique')}</div>
   </section><div class="cta"><button class="go" data-a="make">Voir ma séance</button></div>`;
 }
 function vPlan(){
-  return `<header class="hero slim" style="background:${ZONE[zoneNow].c}"><div><button class="link" data-a="unplan">Retour</button><h1>${progNow?esc(progNow[0]==='m'?S.mine[+progNow.slice(1)]?.n:PROG[progNow].n):goalNow?'Objectif '+GOALN[goalNow]:ZONE[zoneNow].n}</h1><p>Environ ${mins(plan)} min${why?', '+why:''}</p></div></header><section class="pad">${progNow&&PROG[progNow]?`<div class="seg">${chip(modeNow==='o','mode','o','Comme avant')}${chip(modeNow==='b','mode','b','Améliorée')}</div>`:''}
-  <ol class="list">${plan.map((it,i)=>{const e=E[it.id];return `<li><button class="th" data-a="opts" data-v="${i}" aria-label="Voir ${e.n}">${thumb(e)}</button><div><small>${['five','circ'].includes(it.slot)?'Circuit':SLOT[it.slot]}</small><b>${e.n}</b><span>${amt(it)}</span></div><button class="sw" data-a="swap" data-v="${i}">Changer</button></li>`}).join('')}</ol>
+  return `<header class="hero slim" style="background:${ZONE[zoneNow].c}"><div><button class="link" data-a="unplan">Retour</button><h1>${progNow?esc(progNow[0]==='m'?S.mine[+progNow.slice(1)]?.n:PROG[progNow].n):goalNow?'Objectif '+GOALN[goalNow]:ZONE[zoneNow].n}</h1><p>${mins(plan)} min</p></div></header><section class="pad">${progNow&&PROG[progNow]?`<div class="seg">${chip(modeNow==='o','mode','o','Comme avant')}${chip(modeNow==='b','mode','b','Améliorée')}</div>`:''}
+  <ol class="list">${plan.map((it,i)=>{const e=E[it.id];return `<li><button class="th" data-a="opts" data-v="${i}" aria-label="Voir ${e.n}">${thumb(e)}</button><div><b>${e.n}</b><span>${amt(it)}</span></div><button class="sw" data-a="swap" data-v="${i}">Changer</button></li>`}).join('')}</ol>
   <div class="row">${progNow?'':'<button class="link" data-a="remake">Autres exercices</button>'}${progNow?.[0]==='m'?'<button class="link" data-a="delmine">Supprimer</button>':'<button class="link" data-a="savemine">Garder</button>'}</div></section><div class="cta"><button class="go" data-a="start">C’est parti !</button></div>`;
 }
-const stepper=(f,v,l,st)=>`<div class="st"><label for="in-${f}">${l}</label><div><button data-a="adj" data-f="${f}" data-v="${-st}" aria-label="${l} : moins">−</button><input id="in-${f}" data-f="${f}" inputmode="decimal" autocomplete="off" value="${+v?nf(v):''}" placeholder="0"><button data-a="adj" data-f="${f}" data-v="${st}" aria-label="${l} : plus">+</button></div></div>`;
+const stepper=(f,v,l,st)=>`<div class="st"><label for="in-${f}">${l}</label><div><button data-a="adj" data-f="${f}" data-v="${-st}" aria-label="${l.replace(/<.*/,'')} : moins">−</button><input id="in-${f}" data-f="${f}" inputmode="decimal" autocomplete="off" value="${+v?nf(v):''}" placeholder="0"><button data-a="adj" data-f="${f}" data-v="${st}" aria-label="${l.replace(/<.*/,'')} : plus">+</button></div></div>`;
 function editor(it,e){
   const c=it.log[it.cur],p=lastLog(e.id),top=p&&!e.s&&weighted(e)&&!isBand(e)&&p.L.every(x=>+x.r>=e.r[1])&&!ndone(it)&&!it.up;
   const hd=!gym()&&p&&!e.s&&!ndone(it)&&!p.L.some(x=>+x.k)&&p.L.every(x=>+x.r>=rng(e)[1])&&harder(e);
-  return `<p class="last">${p?`Dernière fois : ${logTxt(e,p.L)}`:e.s?`Vise ${e.s} s`:`Vise ${rng(e)[0]} à ${rng(e)[1]}`}</p>
+  return `
   ${top?`<button class="up" data-a="up">Passer à +${nf(step(e))} kg</button>`:''}
   ${hd?`<button class="up" data-a="harder" data-v="${hd.id}">Plus dur : ${hd.n}</button>`:''}
-  <div class="ed">${weighted(e)?stepper('k',c.k,isBand(e)?'Élastique':'Poids (kg)',step(e)):''}${stepper('r',c.r,e.s?'Secondes':'Répétitions',e.s?5:1)}</div>
+  <div class="ed">${weighted(e)?stepper('k',c.k,isBand(e)?'Élastique':'Poids (kg)',step(e)):''}${stepper('r',c.r,e.s?'Secondes':`Répétitions <i>${rng(e).join(' à ')}</i>`,e.s?5:1)}</div>
   <ol class="sets">${it.log.map((x,j)=>`<li><button data-a="sel" data-v="${j}" class="${x.d?'d':''}" aria-label="Série ${j+1}, ${setTxt(e,x)}${x.d?', faite':''}" aria-pressed="${j===it.cur}"><small>Série ${j+1}</small><b id="s${j}">${setTxt(e,x)}</b></button></li>`).join('')}<li><button data-a="addset" class="pl" aria-label="Ajouter une série">+</button></li>${nset(it)>1&&!it.log[nset(it)-1].d?'<li><button data-a="rmset" class="pl" aria-label="Retirer une série">−</button></li>':''}</ol>`;
 }
 const tile=(a,l,p,x='')=>`<button data-a="${a}" ${x}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${l}</button>`;
@@ -219,16 +220,16 @@ function vAct(){
   const it=act.L[act.i],e=E[it.id],k=act.t?.k,r=k==='rest',w=k==='work',g=k==='ready',pz=act.t?.paused!=null,q=quick(it),timed=q||e.s,c=it.log[it.cur];
   const tot=act.L.reduce((a,x)=>a+nset(x),0),dn=act.L.reduce((a,x)=>a+ndone(x),0),firstKg=act.L.find(x=>!quick(x)&&E[x.id].kg)===it;
   const two='<button class="go alt2" data-a="pause">Pause</button>';
-  return `<div class="bar"><i style="width:${dn/tot*100}%"></i></div>`+stage(e,`<button class="pp snd" data-a="vol" data-v="next">Son : ${VN[S.vol]}</button>`)+`<section class="pad act">
+  return `<div class="bar"><i style="width:${dn/tot*100}%"></i></div>`+stage(e,`<button class="pp snd" data-a="vol" data-v="next" aria-label="Son : ${VN[S.vol]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z${['M17 9.5l5 5M22 9.5l-5 5','M16.5 10a3 3 0 0 1 0 4','M16.5 10a3 3 0 0 1 0 4M18.8 7.5a6.5 6.5 0 0 1 0 9','M16.5 10a3 3 0 0 1 0 4M18.8 7.5a6.5 6.5 0 0 1 0 9M21 5a10 10 0 0 1 0 14'][S.vol]}"/></svg></button>`)+`<section class="pad act">
   ${k?`<div class="rest ${w&&!pz?'on':''}"><div><span>${pz?'En pause':g?'Place-toi':w?'C’est parti':'Repos'}</span><strong id="clock"></strong></div>${r?'<button data-a="add" data-v="-15" aria-label="15 secondes de repos en moins">−15</button><button data-a="add" data-v="15" aria-label="15 secondes de repos en plus">+15</button>':''}</div>`:''}
-  <h1>${r||g?'<small>Ensuite</small> ':''}${e.n}</h1><p class="sub">${q?(nset(it)>1?`Côté ${it.cur+1} sur 2`:`Exercice ${act.i+1} sur ${act.L.length}`):`Série ${it.cur+1} sur ${nset(it)}`}${!q&&e.side?', les deux côtés':''}${timed&&!w?`, ${c.r} s`:''}</p>
+  <h1>${e.n}</h1>${(x=>x?`<p class="sub">${x}</p>`:'')([q&&nset(it)>1&&`Côté ${it.cur+1} sur 2`,!q&&e.side&&'Les deux côtés',(q||g)&&!w&&c.r+' s'].filter(Boolean).join(', '))}
   ${flips(it)?`<p class="last" id="side">${act.t?.half?'Change de côté':'Change de côté à la moitié'}</p>`:''}
-  <p class="cue">${e.c[0]}</p>
+  
   ${q||w||g?'':editor(it,e)}
   ${gym()&&firstKg&&!ndone(it)?'<p class="note">Commence par 1 ou 2 séries légères.</p>':''}
-  ${mus(e)}
+  ${tips(e)}${mus(e)}
   <button class="alt" data-a="stop">Terminer la séance</button></section>
-  <div class="cta ctact"><div class="tiles">${tile('prev','Précédent','M15 5l-7 7l7 7',act.i||ndone(it)?'':'disabled')}${tile('list','Programme','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01')}${tile('swap','Changer','M4 9h14l-4-4M20 15H6l4 4',`data-v="${act.i}"`)}${tile('opts','Conseils','M12 11v6M12 7h.01M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z',`data-v="${act.i}"`)}${tile('next','Passer','M9 5l7 7l-7 7')}</div>${pz?'<button class="go" data-a="unpause">Reprendre</button>':r?(flows()?two:'')+`<button class="go" data-a="skiprest">${timed?'Commencer':'Je reprends'}</button>`:g?'<button class="go alt2" data-a="unready">Attendre</button><button class="go" data-a="now">Commencer</button>':w?two+'<button class="go" data-a="did">Fini</button>':timed?'<button class="go" data-a="work">Lancer le chrono</button>':'<button class="go" data-a="did">Série faite</button>'}</div>`;
+  <div class="cta ctact"><div class="tiles">${tile('prev','Précédent','M15 5l-7 7l7 7',act.i||ndone(it)?'':'disabled')}${tile('list','Programme','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01')}${tile('opts','Changer','M4 9h14l-4-4M20 15H6l4 4',`data-v="${act.i}"`)}${tile('next','Passer','M9 5l7 7l-7 7')}</div>${pz?'<button class="go" data-a="unpause">Reprendre</button>':r?(flows()?two:'')+`<button class="go" data-a="skiprest">${timed?'Commencer':'Je reprends'}</button>`:g?'<button class="go alt2" data-a="unready">Attendre</button><button class="go" data-a="now">Commencer</button>':w?two+'<button class="go" data-a="did">Fini</button>':timed?'<button class="go" data-a="work">Lancer le chrono</button>':'<button class="go" data-a="did">Série faite</button>'}</div>`;
 }
 const real=()=>act.L.filter(x=>ndone(x));
 function vEnd(){
@@ -254,10 +255,11 @@ const mats=e=>{
   return e._m=[...new Set(o)];
 };
 let matF=[];
+const inGoal=(e,g)=>LADDER[g].includes(e.id)||GOAL5[g].includes(e.id)||e.sl===g;
 function vLib(){
   const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  const L=Object.values(E).filter(e=>(!filt||e.p.includes(filt)||e.q.includes(filt))&&(!matF.length||mats(e).some(m=>matF.includes(m)))&&(!q||norm(e.n).includes(norm(q))));
-  return `<section class="pad"><h1>${L.length} exercice${L.length>1?'s':''}</h1><input id="q" type="search" placeholder="Chercher un exercice" aria-label="Chercher un exercice"><p class="flab" id="lmu">Muscle</p><div class="chips scroll" role="group" aria-labelledby="lmu">${chip(!filt,'filt','','Tous')}${Object.keys(M).map(m=>chip(filt===m,'filt',m,M[m])).join('')}</div><p class="flab" id="lma">Matériel</p><div class="chips scroll" role="group" aria-labelledby="lma">${chip(!matF.length,'matf','','Tout')}${Object.keys(MAT).map(m=>chip(matF.includes(m),'matf',m,MAT[m])).join('')}</div><div class="grid">${L.map(e=>`<button data-a="show" data-v="${e.id}">${thumb(e)}<b>${e.n}</b></button>`).join('')||'<p>Aucun exercice avec ces filtres.</p><button class="alt" data-a="clearf">Tout effacer</button>'}</div>${Object.keys(S.hidden).some(k=>S.hidden[k])?'<button class="link" data-a="unhide">Remettre les machines absentes de ma salle</button>':''}</section>`;
+  const L=Object.values(E).filter(e=>(!filt||(LADDER[filt]?inGoal(e,filt):e.p.includes(filt)||e.q.includes(filt)))&&(!matF.length||mats(e).some(m=>matF.includes(m)))&&(!q||norm(e.n).includes(norm(q))));
+  return `<section class="pad"><h1>${L.length} exercice${L.length>1?'s':''}</h1><input id="q" type="search" placeholder="Chercher un exercice" aria-label="Chercher un exercice"><p class="flab" id="lmu">Muscle ou objectif</p><div class="chips scroll" role="group" aria-labelledby="lmu">${chip(!filt,'filt','','Tous')}${Object.keys(LADDER).map(g=>chip(filt===g,'filt',g,GOALN[g])).join('')}${Object.keys(M).map(m=>chip(filt===m,'filt',m,M[m])).join('')}</div><p class="flab" id="lma">Matériel</p><div class="chips scroll" role="group" aria-labelledby="lma">${chip(!matF.length,'matf','','Tout')}${Object.keys(MAT).map(m=>chip(matF.includes(m),'matf',m,MAT[m])).join('')}</div><div class="grid">${L.map(e=>`<button data-a="show" data-v="${e.id}">${thumb(e)}<b>${e.n}</b></button>`).join('')||'<p>Aucun exercice avec ces filtres.</p><button class="alt" data-a="clearf">Tout effacer</button>'}</div>${Object.keys(S.hidden).some(k=>S.hidden[k])?'<button class="link" data-a="unhide">Remettre les machines absentes de ma salle</button>':''}</section>`;
 }
 function vHist(){
   const h=hist(),seen={}; for(const x of h)for(const i in x.log||{})if(E[i]&&weighted(E[i])&&!isBand(E[i])){const k=Math.max(...x.log[i].map(y=>+y.k||0));if(k)(seen[i]=seen[i]||[]).push(k);}
@@ -353,7 +355,7 @@ const A={
   list(){sheet(`<h2>Programme</h2><ol class="list prg">${act.L.map((x,i)=>{const e=E[x.id],f=ndone(x)===nset(x);return `<li class="${i===act.i?'cur':''}"><button data-a="goto" data-v="${i}" ${f?'disabled':''}>${thumb(e)}<span><b>${e.n}</b><small>${f?'Fait':ndone(x)?ndone(x)+' sur '+nset(x)+' faites':amt(x)}</small></span></button></li>`}).join('')}</ol>`)},
   goto(v){$('dlg').close();const on=act.t;act.i=+v;const it=cur();delete it.skip;it.cur=Math.max(0,it.log.findIndex(x=>!x.d));if(on)arm(8);keep();render(true)},
   swap(v){sound();swap(act?act.L:plan,+v)},
-  opts(v){if(act?.t&&act.t.paused==null&&(act.t.k!=='rest'||flows()))A.pause();pick=+v;const L=act?act.L:plan,it=L[pick],e=E[it.id];sheet(`<h2>${e.n}</h2><div class="stage" style="background:${col(e)}"><svg id="fig2" data-ex="${e.id}" viewBox="${vbox(e)}">${figure(e,1)}</svg></div>${mus(e)}${tips(e)}<h2>Remplacer par</h2><div class="grid">${options(it).filter(x=>x.id!==it.id).map(x=>`<button data-a="pick" data-v="${x.id}">${thumb(x)}<b>${x.n}</b></button>`).join('')||'<p>Pas d’autre option avec ce matériel.</p>'}</div>${!act&&L.length>1?'<button class="link" data-a="rm">Retirer cet exercice de la séance</button>':''}`)},
+  opts(v){if(act?.t&&act.t.paused==null&&(act.t.k!=='rest'||flows()))A.pause();pick=+v;const L=act?act.L:plan,it=L[pick],e=E[it.id],us=L.map(x=>x.id),alt=options(it).filter(x=>x.id!==it.id).sort((a,b)=>us.includes(a.id)-us.includes(b.id)||band(a)-band(b));sheet((act?'<h2>Remplacer par</h2>':`<h2>${e.n}</h2><div class="stage" style="background:${col(e)}"><svg id="fig2" data-ex="${e.id}" viewBox="${vbox(e)}">${figure(e,1)}</svg></div>${mus(e)}${tips(e)}<h2>Remplacer par</h2>`)+`<div class="grid">${alt.map(x=>`<button data-a="pick" data-v="${x.id}">${thumb(x)}<b>${x.n}</b></button>`).join('')||'<p>Pas d’autre option avec ce matériel.</p>'}</div>${!act&&L.length>1?'<button class="link" data-a="rm">Retirer cet exercice de la séance</button>':''}`)},
   rm(){$('dlg').close();plan.splice(pick,1);render()},
   pick(v){$('dlg').close();swap(act?act.L:plan,pick,v)},
   hide(v){S.hidden={...S.hidden,[v]:true};saveS();toast('« '+E[v].n+' » ne sera plus proposé à la salle',['show1',v,'Annuler'])},
@@ -361,7 +363,7 @@ const A={
   work(){sound();timer('ready',5);keep();render()}, now(){sound();go();keep();render()}, unready(){act.t=null;keep();render()},
   pause(){const t=act.t;if(t&&t.paused==null)t.paused=Math.max(1000,t.end-Date.now());keep();render()},
   unpause(){sound();const t=act.t;if(t?.paused!=null){t.end=Date.now()+t.paused;delete t.paused;}lastS=0;keep();render()},
-  vol(v){S.vol=v==='next'?(S.vol+1)%4:+v;saveS();render();sound();setTimeout(()=>play('go'),60)},
+  vol(v){S.vol=v==='next'?(S.vol+1)%4:+v;saveS();render();sound();if(act)toast('Son '+VN[S.vol]);setTimeout(()=>play('go'),60)},
   did(){sound();did()}, skiprest(){sound();arm(3);keep();render()}, add(v){
     const t=act.t,n=Math.max(10,Math.min(240,(t.tot===10&&+v>0?0:t.tot)+ +v)),dx=n-t.tot;t.tot=n;
     if(t.paused!=null)t.paused=Math.max(1000,t.paused+dx*1000);else t.end+=dx*1000;lastS=0;
@@ -383,7 +385,7 @@ const A={
   show(v){const e=E[v],p=lastLog(v);sheet(`<h2>${e.n}</h2><div class="stage" style="background:${col(e)}"><svg id="fig2" data-ex="${v}" viewBox="${vbox(e)}">${figure(e,1)}</svg></div>${p?`<p class="last">La dernière fois : ${logTxt(e,p.L)}</p>`:''}${mus(e)}${tips(e)}`)},
   del(v){const x=H[+v];x.del=true;x.m=Date.now();keep();pushH(x);render();undo=x;toast('Séance supprimée',['undel','','Annuler'])},
   undel(){if(undo){undo.del=false;undo.m=Date.now();keep();pushH(undo);undo=null;$('toast').hidden=true;render()}},
-  play(){playing=!playing;$('play').textContent=playing?'Figer':'Animer'}, close(){$('dlg').close()},
+  play(){playing=!playing;$('play').innerHTML=icPlay();$('play').ariaLabel=(playing?'Figer':'Animer')+' le dessin'}, close(){$('dlg').close()},
   tab(v){tab=v;$('toast').hidden=true;render(true)}
 };
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b)A[b.dataset.a]?.(b.dataset.v,b);else if(ev.target===$('dlg'))$('dlg').close();});
